@@ -1,10 +1,10 @@
-#+TITLE: Home Sweet Home v2.8
+#+TITLE: Home Sweet Home v3
 #+AUTHOR: RaycatWhoDat
 #+STARTUP: showall
 #+PROPERTY: header-args :tangle config.el
 
 ** Introduction
-This is the second iteration of the HSH configuration system for
+This is the third iteration of the HSH configuration system for
 Emacs. Most of the categories are separated by function with the
 highest priority packages coming up first.
 
@@ -308,30 +308,6 @@ highest priority packages coming up first.
     symbol-overlay
     dape)
 
-  (use-package claude-code-ide
-    :straight (:type git :host github :repo "manzaltu/claude-code-ide.el")
-    :bind ("C-c C-'" . claude-code-ide)
-    :config
-    (progn
-      (setq claude-code-ide-terminal-backend 'eat)
-      (claude-code-ide-emacs-tools-setup)))
-
-  ;; (use-package agent-shell
-  ;;   :straight (:type git :host github :repo "xenodium/agent-shell")
-  ;;   :bind ("C-c C-'" . agent-shell-anthropic-start-claude-code)
-  ;;   :ensure t
-  ;;   :ensure-system-package
-  ;;   ;; Add agent installation configs here
-  ;;   ((claude . "brew install claude-code")
-  ;;     (claude-agent-acp . "pnpm install -g @zed-industries/claude-agent-acp"))
-  ;;   :config
-  ;;   (progn
-  ;;     (setq agent-shell-anthropic-claude-environment
-  ;;       (agent-shell-make-environment-variables :inherit-env t))
-  ;;     (setq agent-shell-anthropic-authentication
-  ;;       (agent-shell-anthropic-make-authentication :login t))
-  ;;     (setopt agent-shell-write-inhibit-minor-modes '(aggressive-indent-mode))))
-
   ;; Stolen from https://www.ovistoica.com/blog/2024-7-05-modern-emacs-typescript-web-tsx-config
   (use-package treesit
         :mode (("\\.tsx\\'" . tsx-ts-mode)
@@ -396,10 +372,6 @@ highest priority packages coming up first.
           (add-to-list 'major-mode-remap-alist mapping))
         :config
         (os/setup-install-grammars))
-
-  (use-package ytr
-    :straight (:type git :host github :repo "xenodium/ytr")
-    :commands (ytr))
 #+END_SRC
 
 ** Configuration
