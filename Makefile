@@ -1,47 +1,22 @@
-.PHONY: windows linux-ubuntu linux-other macos tangle nvm
+.PHONY: all linux-arch macos tangle
 
-EMACS = emacs
-ESSENTIALS = coreutils moreutils git zsh python3 luajit luarocks
-PHASE_1 = lua5.1 vim jq miller curl gcc ispell
-PHASE_2 = ripgrep
+# Emacs itself, plus what the config calls out to: git (magit), ripgrep
+# (counsel-rg), gcc (building tree-sitter grammars), imagemagick
+# (move-ffxiv-screenshots) and mise (language toolchains).
+ESSENTIALS = git zsh fish ripgrep gcc imagemagick mise
+EXTRAS = coreutils moreutils python lua luajit luarocks vim jq miller curl aspell
 
 all: tangle
 
-windows:
-	@echo "No suitable build process."
-
-linux-ubuntu:
-	@echo "Building up an Ubuntu foundation..."
-
-	-@sudo snap install emacs
-
-	@echo "Installing essentials..."
-	-@sudo apt install $(ESSENTIALS)
-
-	@echo "Installing Phase 1..."
-	-@sudo apt install $(PHASE_1)
-
-	@echo "Installing Phase 2..."
-	-@sudo apt install $(PHASE_2)
-
+linux-arch:
+	@echo "Building up an Arch foundation..."
+	-@sudo pacman -S --needed emacs ttf-iosevkaterm-nerd $(ESSENTIALS) $(EXTRAS)
 	@echo "Done installing packages."
-
-linux-other:
-	@echo "No suitable build process."
 
 macos:
 	@echo "Building up a MacOS foundation..."
-
-	@echo "Installing essentials..."
-	-@brew install $(ESSENTIALS)
-	-@brew install $(EMACS)
-
-	@echo "Installing Phase 1..."
-	-@brew install $(PHASE_1)
-
-	@echo "Installing Phase 2..."
-	-@brew install $(PHASE_2)
-
+	-@brew install emacs $(ESSENTIALS) $(EXTRAS)
+	-@brew install --cask font-iosevka-term-nerd-font
 	@echo "Done installing packages."
 
 tangle:
@@ -49,7 +24,3 @@ tangle:
 	@emacs -Q --batch --eval '(require (quote org))' --eval '(org-babel-tangle-file "home-sweet-home.org")'
 	@clear
 	@echo "Welcome home."
-
-nvm:
-	@echo "Installing nvm..."
-	@curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.3/install.sh | bash
